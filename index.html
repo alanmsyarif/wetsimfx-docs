@@ -122,14 +122,15 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
 <main>
 <section class="hero" id="overview">
   <h1>WetSimFX</h1>
-  <p class="lede">Blood, mud, water, paint, ink and oil that behave like the real thing, simulated on your GPU in real time
-    inside Blender. Objects push, smear and splash the fluid, carry it away on their surfaces, and leave tracks that dry.</p>
+  <p class="lede">Blood, mud, water, paint, ink, oil, snow, and sand that behave like the real thing, simulated on your
+    GPU in real time inside Blender. Objects push, smear, carve, and splash the surface, carry fluid away on their
+    surfaces, and leave tracks that dry.</p>
   <img src="img/fresh.jpg" alt="A wooden plank dragged through a pool of fresh blood on concrete, leaving a smear and droplets" width="1600" height="900">
   <p class="caption">Fresh Blood preset: a plank dragged through a pool. Rendered in EEVEE from a baked simulation.</p>
   <ul class="facts">
     <li><b>Blender</b> 5.3 or newer</li>
     <li><b>Renderers</b> EEVEE and Cycles</li>
-    <li><b>Presets</b> Fresh Blood, Old Blood, Mud, Deep Mud, Water, Paint, Ink, Oil, Snow</li>
+    <li><b>Presets</b> Fresh Blood, Old Blood, Mud, Deep Mud, Water, Paint, Ink, Oil, Snow, Sand</li>
     <li><b>Output</b> EXR sequence, no add-on needed at render time</li>
     <li><b>Solver</b> 2D height field (not a 3D fluid sim)</li>
   </ul>
@@ -243,8 +244,10 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <img src="img/water.jpg" alt="A ball resting in a water puddle on concrete" loading="lazy">
       <div class="body">
         <h3>Water</h3>
-        <p>Puddles in the floor's own material: reflections where water stands, darker damp floor around it, wet tracks
-          that fade and dry.</p>
+        <p>Puddles, dynamic regenerating rivulets, and 3D capillary droplets layered into the surface's own material
+          (shared 3-state optics across Water, Blood, Mud, Ink, Oil, and Real Coat): original roughness maps stay
+          intact on damp halos and translucent films while standing liquid adds crisp refractive meniscus depth and
+          glassy dielectric clearcoat.</p>
         <dl><dt>Puddle Depth</dt><dd>depth of the puddles at the Sources</dd>
           <dt>Drying Time</dt><dd>how long a wet track stays glossy</dd>
           <dt>Wet Trail</dt><dd>how far a wet object walks before its tracks stop</dd>
@@ -289,10 +292,12 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <img src="img/oil.jpg" alt="A red oil can tipped over in a dark, glossy pool of motor oil on concrete; a tyre has rolled through it and left a track" loading="lazy">
       <div class="body">
         <h3>Oil</h3>
-        <p>Spilled motor oil in your colour. It creeps out slowly in lobes and never dries. A pool is dark and glossy;
-          ahead of it, thin oil creeps into the ground's texture as an amber margin with the grain showing through,
-          wider for minutes. It soaks in and leaves a dark stain that stays, mottled by the ground. Objects that roll
-          through it come out oily and print dark, glossy tracks. On a floor or over any object.</p>
+        <p>Spilled motor oil in your colour with always-on, view-dependent 2D polarized Fresnel-Airy thin-film rainbow
+          iridescence (matching Cycles Belcour-Barla optics in both EEVEE Vulkan and Cycles). It creeps out slowly in
+          lobes and never dries. A pool is dark and glossy; ahead of it, thin oil creeps into the ground's texture as an
+          amber margin with the grain and host roughness showing through, wider for minutes. It soaks in and leaves a
+          dark stain that stays, mottled by the ground. Objects that roll through it come out oily with iridescent sheen
+          and print dark, glossy tracks. On a floor or over any object.</p>
         <dl><dt>Color</dt><dd>its colour in a thin layer, as over white; a deep pool goes near-black (see
             <a href="#colour">Paint, Ink and Oil colour</a>)</dd>
           <dt>Pool Depth</dt><dd>depth of the pools at the Sources</dd>
@@ -329,6 +334,21 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
             ploughing</a>)</dd></dl>
       </div>
     </article>
+    <article class="card">
+      <img src="img/sand.jpg" alt="A sphere pressed into granular quartz sand with asymmetric displaced berms and fine wind ripples" loading="lazy">
+      <div class="body">
+        <h3>Sand</h3>
+        <p>Near-incompressible granular quartz sand on a floor with real Bekker-Wong bearing weight. Objects displace
+          sand laterally into soft sculpted berms instead of crushing it downward, with angle-of-repose slumping
+          (32&deg; dry up to 48&deg; damp), zero brush-edge magnetism, and CC0 photogrammetry wind ripples, quartz
+          micro-grains, and Cycles/EEVEE displacement. On a floor only.</p>
+        <dl><dt>Depth</dt><dd>depth of the sand bed (10 cm by default)</dd>
+          <dt>Moisture</dt><dd>0 = dry loose beach/desert sand (32&deg; repose, pale golden-buff); higher values add
+            capillary cohesion, steeper sculpted walls, darker wet-sand Twomey albedo, and wet sheen</dd>
+          <dt>Detail</dt><dd>strength of CC0 photogrammetry wind ripples and fine quartz micro-grain relief</dd>
+          <dt>Weight, Sink Target, Plough</dt><dd>real-weight bearing pressure and ploughing on the active brush</dd></dl>
+      </div>
+    </article>
   </div>
 
   <h3 id="colour">Paint, Ink and Oil colour</h3>
@@ -340,6 +360,13 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <p style="max-width:var(--measure)">Oil works like Ink. The colour you pick is how a 0.2 mm layer looks over white.
     A pool a few millimetres deep is many such layers, so it goes near-black in any colour. The colour shows where the
     oil runs thin: the amber margin ahead of a pool and a print. The stain oil leaves darkens the ground whatever the colour.</p>
+  <p style="max-width:var(--measure)"><b>Multi-Color Paint and Ink</b>: turn on <b>Multi-Color</b> in <b>Look</b> to
+    change the global <b>Color</b> mid-Live without recolouring fluid already on the surface, or select any Brush,
+    Source, or Splash emitter and enable its own <b>Brush Color</b> / <b>Source Color</b> / <b>Splash Color</b> to mix
+    multiple pigments in the same Live session or bake on both floors and wrapped meshes. Paint mixes with
+    Kubelka-Munk pigment blending (blue and yellow blend to green); Ink mixes with Beer-Lambert optical dye blending
+    (cyan and yellow blend to emerald green), including capillary wicking halos and wet-brush pigment pickup. When
+    unused, single-colour mode carries zero extra memory or GPU cost.</p>
   <div class="figs" style="max-width:var(--measure)">
     <figure><img src="img/paint_colors.jpg" alt="Five paint pours on asphalt: white, black, red, blue and pale yellow" loading="lazy">
       <figcaption class="caption">Paint in five colours on asphalt.</figcaption></figure>
@@ -420,7 +447,9 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <div class="table-wrap"><table>
     <thead><tr><th>Item</th><th>What it does</th></tr></thead>
     <tbody>
-      <tr><td>Preset</td><td>Fresh Blood, Old Blood, Mud, Deep Mud, Water, Paint, Ink, Oil or Snow. Click the thumbnail to choose.</td></tr>
+      <tr><td>Preset</td><td>Organized by category tabs (<b>All</b>, <b>Liquids</b>, <b>Viscous</b>, <b>Ground</b>):
+        Fresh Blood, Old Blood, Mud, Deep Mud, Water, Paint, Ink, Oil, Snow, or Sand. Click the thumbnail or arrows to
+        choose.</td></tr>
       <tr><td>Surface</td><td>Where the fluid lies. Pick your floor or ground and a fluid surface is fitted on top of it,
         as wide as its shorter side and turned with it. Your object is not changed. Pick a wall, stairs or any other
         object and the fluid runs over the object itself (see <a href="#mesh">Walls, stairs and objects</a>).</td></tr>
@@ -756,15 +785,15 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
     <b>Reset</b> outside Live. Picking a preset sets Live Resolution: <b>Half</b> for Deep Mud, Mud, Water, Paint, Ink, Oil and Snow,
     <b>Full</b> for Fresh Blood and Old Blood (their look is the outline, which Half makes coarser). Choose
     <b>Full</b> when Live should show exactly what Bake makes.</p>
-  <p>On a Wrap Object surface (walls, stairs) the sim always runs at the full Resolution. Half there means that Live
-    shows the sim at half size, which the viewport draws faster (new in 2.14.2). Stop puts the full-size picture
-    back, so nothing is lost.</p>
-  <p>On a floor, changing Live Resolution while Live runs resets the sim to its start state (what you moved around is gone). Picking
+  <p>On a Wrap Object surface (walls, stairs) Half works the same way since 2.29.0: the sim itself runs at half the
+    Resolution, about five times faster (a 1024 wall: 5 to 22 fps). Fine detail is coarser at Half: small blood
+    spatter, thin runs and paint drips show fully at Full and in a Bake.</p>
+  <p>Changing Live Resolution while Live runs resets the sim to its start state (what you moved around is gone). Picking
     a preset during Live does the same when the preset changes Live Resolution, for example Water (Half) to Fresh Blood
     (Full).</p>
   <p><kbd>F12</kbd> runs no simulation: it renders what the surface holds. After a Bake that is the baked frame, at full
-    resolution. After you stop a Half Live on a floor without a Reset or a Bake, it is the half-resolution state, so press Reset or
-    Bake before a final render. On a Wrap Object surface, Stop already brings back the full resolution.</p>
+    resolution. After you stop a Half Live without a Reset or a Bake, it is the half-resolution state, so press Reset or
+    Bake before a final render.</p>
   <div class="table-wrap"><table>
     <thead><tr><th>Demo scene</th><th>Live Resolution</th><th>Viewport while Live runs</th></tr></thead>
     <tbody>
@@ -811,6 +840,8 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
       <tr><td>Drying Unevenness</td><td>How unevenly the floor dries (0 = all at the same rate).</td></tr>
       <tr><th colspan="2">Solver</th></tr>
       <tr><td>Max Substeps</td><td>Upper limit of substeps per step. Raise it only if a very fast object leaves a pile that stands too tall.</td></tr>
+      <tr><th colspan="2">Debug View</th></tr>
+      <tr><td>Debug View</td><td>Non-destructive viewport-only GPU overlay with 3D vertex displacement, Catmull-Rom bicubic height/normal accuracy, physical-unit colorbar, conservation HUD (<code>ΔV/V</code> / <code>ΔM/M</code>, step ms, NaN/negative fault sentinel), 3D velocity/gravity vectors, and hover texel inspector across 10 solver fields (Thickness/Depth, Displacement, Surface Normals, Velocity, Brush Contact, Sources, Stain/Damp/Age, Density/Bed, UV Atlas, Multi-Color). Zero overhead when off and never affects F12 renders or Bake.</td></tr>
     </tbody>
   </table></div>
 </section>
@@ -981,6 +1012,79 @@ footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--li
   <div class="table-wrap"><table>
     <thead><tr><th>Version</th><th>Changes</th></tr></thead>
     <tbody>
+      <tr><td>2.29.30</td><td><b>Oil</b> metallic-host, steep-drip, and grazing-rim polish: opaque standing Oil now
+        overrides <code>Metallic &rarr; 0</code> (cleanly restored by <code>_unlayer</code>) so Oil spilled on chrome,
+        steel, or metallic car paint renders as true dielectric liquid oil instead of a black conductor with neon F82
+        rim tint; exempted Oil from Water's steep-wall cutoff and lowered <code>oil_opaque</code> to 0.05&ndash;0.30 mm
+        so thin dripping Oil stays mirror-glossy; raised extreme-grazing 2D LUT alpha floor to preserve white
+        <code>F90</code> silhouettes.</td></tr>
+      <tr><td>2.29.29</td><td>Always-on <b>2D polarized Fresnel-Airy Oil thin-film rainbow iridescence</b> across dry
+        and wet floors, wrapped 3D meshes, Real Coat, and oiled brushes: packed 256&times;64 RGBA32F LUT integrating
+        exact unpolarized <i>R</i>(&lambda;, <i>d</i>, &theta;<sub>0</sub>) = &frac12;(|<i>r<sub>s</sub></i>|&sup2; +
+        |<i>r<sub>p</sub></i>|&sup2;) inverted against Principled BSDF dielectric Schlick so EEVEE Vulkan and Cycles
+        render identical Belcour-Barla thin-film optics (linear MAE = 0.0005 vs Cycles native <b>Thin Film</b>) with
+        subtle dark oil at normal incidence, Brewster chromatic peak at 50&deg;&ndash;68&deg;, and white mirror
+        desaturation at grazing.</td></tr>
+      <tr><td>2.29.28</td><td>Cross-preset 3-state optical architecture &amp; host <b>Roughness</b> preservation across
+        all 7 host-layered presets and <b>Real Coat</b> (<b>Water</b>, <b>Fresh/Old Blood</b>, <b>Mud</b>, <b>Ink</b>,
+        <b>Oil</b>): shared <i>C</i>&sup1;-smooth rational convex meniscus bevels, relative host PBR roughness
+        preservation on damp halos and translucent films, strict coverage-gated <b>Coat Normal</b> (zero dry bleed),
+        and transmittance-weighted Snell edge lensing.</td></tr>
+      <tr><td>2.29.27</td><td>Dynamic wrapped-<b>Water</b> rivulet regeneration &amp; 3-state meniscus optics:
+        drying-coupled lane memory erasure, local Weber-number depinning with conservative inertial overshoot and 3D
+        traveling meander, stopped-brush ghost-sweep fix, and strict Dry / Damp / Standing Liquid separation preserving
+        original host roughness maps.</td></tr>
+      <tr><td>2.29.26</td><td><b>Debug View</b> accuracy &amp; 3D displacement upgrade: added <b>Surface Normals</b>
+        (<code>NORMAL</code>), <b>Displacement (mm)</b> (<code>DISPLACE</code>), live <b>3D Displace</b> vertex
+        displacement, and <i>C</i>&sup1;-smooth 4&times;4 Catmull-Rom bicubic interpolation across Floor and Wrapped
+        meshes.</td></tr>
+      <tr><td>2.29.25</td><td><b>Debug View</b> anti-aliased rendering: UV-island-masked 2&times;2 bilinear sampling,
+        perceptual contrast, 3D relief shading, screen-space iso-contours, and auto-sized HUD colorbar.</td></tr>
+      <tr><td>2.29.24</td><td><b>Non-quad and concave n-gon mesh support</b>: replaced fan-triangulation loops with
+        Blender's ear-clipped <code>me.loop_triangles</code> across wrapped SDF baking, Water BVH contact, exact
+        sources, and Debug View probing.</td></tr>
+      <tr><td>2.29.23</td><td>Added non-destructive viewport-only GPU <b>Debug View</b> overlay (depth, velocity,
+        brush, sources, aux, granular, atlas, color) with live hover texel probing and zero F12 render impact.</td></tr>
+      <tr><td>2.29.22</td><td><b>Multi-Color Paint &amp; Ink</b>: live per-object Brush, Source, and Splash pigment
+        mixing (Kubelka-Munk for Paint, Beer-Lambert for Ink) and mid-Live color switching without Reset.</td></tr>
+      <tr><td>2.29.20</td><td>Organized preset selector into category tabs (<b>All</b>, <b>Liquids</b>, <b>Viscous</b>,
+        <b>Ground</b>) and fixed Vulkan shader log stability and custom Ground surfaces.</td></tr>
+      <tr><td>2.29.17&ndash;19</td><td>New <b>Sand</b> preset: near-incompressible granular quartz sand with
+        Bekker-Wong real weight, moisture-driven angle of repose, CC0 photogrammetry wind ripples &amp; quartz grains,
+        and brush-magnetism fix across <b>Sand</b>, <b>Snow</b>, and <b>Deep Mud</b>.</td></tr>
+      <tr><td>2.29.16</td><td>Brush &amp; Source scaling fix across wrapped (<b>MESH</b>) and floor modes: scaling a
+        brush or Source in Live or via keyframes now immediately updates fluid displacement, contact, emission, and
+        radial push velocity without needing a Reset across <b>Blood</b>, <b>Water</b>, <b>Mud</b>, <b>Paint</b>,
+        <b>Ink</b>, <b>Oil</b>, and <b>Snow</b>. Uniform scaling reuses unit-scale SDFs and BVHs at zero CPU rebake
+        cost with exact substep scale interpolation; non-uniform, mirrored, and parented scales invalidate cleanly, and
+        floor rolling velocity uses pure rotation decomposition.</td></tr>
+      <tr><td>2.29.15</td><td>Wrapped-surface <b>Pool Depth</b> sync &amp; physical height relief: changing
+        <b>Pool Depth</b> / <b>Puddle Depth</b> now updates auto-created puddles automatically (while keeping manual
+        per-source <code>vf_depth</code> overrides and pour-only sources untouched), and pour-only wrapped setups note
+        that pour depth follows <b>Rate</b>. Added seam-safe world <code>+Z</code> displacement across all wrapped
+        presets (<b>Water</b>, <b>Blood</b>, <b>Mud</b>, <b>Paint</b>, <b>Ink</b>, <b>Oil</b>) so pooled basins rise to
+        a flat horizontal liquid surface in EEVEE and Cycles without cracking UV seams or corners, plus horizontal pool
+        mirror normals, depth-scaled meniscus relief, and continuous Beer-Lambert optical depth above 1&nbsp;mm on
+        wrapped <b>Water</b>.</td></tr>
+      <tr><td>2.29.14</td><td>Wrapped <b>Water</b> wetmap solver &amp; deforming-mesh upgrade: exact triangle BVH
+        contact stamping with <b>Contact Distance</b> and <b>Edge Softness</b> controls in <b>Look</b>, substepped
+        gap-free fast trails, fast deforming-mesh evaluation (~3.6&times; faster on waving limbs), self-occluded
+        hovering gravity pours, seamless 3D world-space fractal drying decay, doubled <b>WaterRun</b> rivulet
+        capacity (56 trails / 160 agents), tightened shoreline warp (0.8&nbsp;mm), and glossy clearcoat + Twomey wet
+        darkening calibrated for semi-matte and matte surfaces (Roughness &ge;&nbsp;0.18).</td></tr>
+      <tr><td>2.29.13</td><td>Wrapped <b>Water</b> brush-shape pours and thin-film physics: brushes (<b>Continuous
+        Emit</b>) and <b>Sources</b> now pour in their exact geometric silhouette on walls, inclines, and curved meshes
+        (including hovering gravity pours up to 1.5 m above upward-facing surfaces) with zero thin-wall back-face
+        bleed, no bristle-noise shredding, and no squeeze hollowing. Thin falling wall films keep their poured width
+        instead of spreading sideways under full hydrostatic pressure while stair tread pools keep full depth balance;
+        fixed remote brush squeeze pileups at UV seams, enabled volume-preserving squeeze/spill on unequal-area UVs, and
+        isolated dampness and surface smoothing from UV gutters.</td></tr>
+      <tr><td>2.29.12</td><td>Fast-brush stability for <b>Snow</b> and <b>Deep Mud</b>: eliminates bow spikes,
+        foreground clod stalagmites, bonded landing towers, and border pile-ups when objects move fast, while keeping
+        mass and volume exact and preserving slow-speed ruts and berms. Snow deflects overloaded bow waves laterally,
+        breaks excess fast-brush snow off as flying chunks, and slumps tall loose piles dynamically; Deep Mud drains
+        moving brush overhangs across multi-stride passes, spills diagonally, sheds fast bow waves along the path, and
+        folds edge throws inward.</td></tr>
       <tr><td>2.25.0</td><td>Blood sets in the sim, on the same clock as its dried look (<b>Stain Age</b> plus how thick it
         is: thin films and edges first). Fresh, it flows as before. Tacky, it no longer flows; an object pushed through it
         smears it, a sole or ball that steps in it prints further, and a Real Coat object picks up more of it. Set, it
